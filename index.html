@@ -4190,8 +4190,9 @@ Indica el % de ganancia para cuotas:`, "50");
     }
 
     function initSelectors() {
-  const whPerfumes = systemState.perfumes.filter(p => (p.sourceMode === "proveedor") || p.stockWh > 0);
-  const whBottles = systemState.bottles.filter(b => (b.sourceMode === "proveedor") || b.stock > 0);
+    const whPerfumes = systemState.perfumes.filter(p => (p.stockWh || 0) > 0);
+  const whBottles = systemState.bottles.filter(b => (b.stock || 0) > 0);
+    
   const pOpts = whPerfumes.map(p => `<option value="${p.id}">${p.name} (${p.sourceMode === "proveedor" ? "Prov" : "Mío"}) - Mín. ${p.minQ} und (envase)</option>`).join("");
   const bOpts = whBottles.map(b => {
     const minQ = b.wholesaleMin || 140;
