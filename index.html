@@ -4195,35 +4195,32 @@ Indica el % de ganancia para cuotas:`, "50");
   const pOpts = whPerfumes.map(p => `<option value="${p.id}">${p.name} (${p.sourceMode === "proveedor" ? "Prov" : "Mío"}) - Mín. ${p.minQ} und (envase)</option>`).join("");
   const bOpts = whBottles.map(b => {
     const minQ = b.wholesaleMin || 140;
-    return `<option value="${b.id}">${b.name} (${b.ml} ml) • Mín. ${minQ} und (envase)`;
+    return `<option value="${b.id}">${b.name} (${b.ml} ml) • Mín. ${minQ} und (envase)</option>`;
   }).join("");
   const bPerfumeOpts = whBottles.map(b => `<option value="${b.id}">${b.name} (${b.ml} ml)</option>`).join("");
 
   ["layeringFrag1", "layeringFrag2", "wholesaleFragSelect", "pureEssenceSelect"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) {
-      el.innerHTML = pOpts;
-      el.onchange = updateLayeringPreview;
-    }
+    if (el) el.innerHTML = pOpts;
   });
 
   if (document.getElementById("layeringBottleSelect")) {
     document.getElementById("layeringBottleSelect").innerHTML = bPerfumeOpts;
-    document.getElementById("layeringBottleSelect").onchange = updateLayeringPreview;
   }
   if (document.getElementById("wholesaleBottleSelect")) {
     document.getElementById("wholesaleBottleSelect").innerHTML = bOpts;
   }
-  
-  if (document.getElementById("layeringsuggestionsDisplay")) {
-    document.getElementById("layeringsuggestionsDisplay").innerHTML = (systemState.layeringSuggestions || []).map(s => `...`).join("");
+
+  if (document.getElementById("layeringSuggestionsDisplay")) {
+    document.getElementById("layeringSuggestionsDisplay").innerHTML = (systemState.layeringSuggestions || []).map(s => `...`).join("");
   }
-  
+
   updateLayeringPreview();
   updateWholesalePreview();
   updatePureEssenceWholesalePreview();
   renderWholesaleSupplies();
 }
+
 
 
     function renderBottlePhotoWidget(containerId, bottle, captionPrefix) {
