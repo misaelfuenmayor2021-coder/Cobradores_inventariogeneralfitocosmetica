@@ -4264,6 +4264,7 @@ Indica el % de ganancia para cuotas:`, "50");
       const purity = parseInt(document.getElementById("layeringPuritySlider").value, 10);
       document.getElementById("layeringPurityBadge").textContent = `${purity}%`;
       renderBottlePhotoWidget("layeringBottlePreviewBox", b, "Envase seleccionado para Layering");
+     alert(JSON.stringify({ f1: !!f1, f2: !!f2, b: !!b, purity }));
       if (!f1 || !f2 || !b) return;
       const avg = { rawCostPerMl: (f1.rawCostPerMl + f2.rawCostPerMl) / 2 };
       const c = calcPerfumeFormula(avg, b, purity, false);
